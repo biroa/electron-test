@@ -7,7 +7,7 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     strategy:
       matrix:
         include:
@@ -15,6 +15,8 @@ jobs:
             platform: linux
           - os: windows-latest
             platform: win
+          - os: macos-latest
+            platform: mac
 
     steps:
       - uses: actions/checkout@v4
@@ -39,6 +41,10 @@ jobs:
         if: matrix.platform == 'win'
         run: npx electron-builder --win
 
+      - name: Build macOS (dmg + zip)
+        if: matrix.platform == 'mac'
+        run: npx electron-builder --mac
+
       - name: Upload Linux artifacts
         if: matrix.platform == 'linux'
         uses: actions/upload-artifact@v4
@@ -55,3 +61,12 @@ jobs:
           name: windows-build
           path: |
             release/*.exe
+
+      - name: Upload macOS artifacts
+        if: matrix.platform == 'mac'
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-build
+          path: |
+            release/*.dmg
+            release/*.zip

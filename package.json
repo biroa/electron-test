@@ -12,7 +12,8 @@
     "preview": "vite preview",
     "dist": "vite build && electron-builder",
     "dist:linux": "vite build && electron-builder --linux",
-    "dist:win": "vite build && electron-builder --win"
+    "dist:win": "vite build && electron-builder --win",
+    "dist:mac": "vite build && electron-builder --mac"
   },
   "build": {
     "appId": "com.basicelectron.hello",
@@ -27,6 +28,10 @@
     },
     "win": {
       "target": ["nsis", "portable"]
+    },
+    "mac": {
+      "target": ["dmg", "zip"],
+      "category": "public.app-category.utilities"
     }
   },
   "devDependencies": {
