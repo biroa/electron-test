@@ -1,0 +1,41 @@
+{
+  "name": "basic-electron-vue",
+  "version": "1.0.0",
+  "description": "A basic Electron + Vue 3 Hello World app",
+  "author": "Your Name <you@example.com>",
+  "homepage": "https://github.com/you/basic-electron-vue",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "vite build && electron .",
+    "build": "vite build",
+    "start": "electron .",
+    "preview": "vite preview",
+    "dist": "vite build && electron-builder",
+    "dist:linux": "vite build && electron-builder --linux",
+    "dist:win": "vite build && electron-builder --win"
+  },
+  "build": {
+    "appId": "com.basicelectron.hello",
+    "productName": "Basic Electron Vue",
+    "files": ["dist/**/*", "electron/**/*"],
+    "directories": {
+      "output": "release"
+    },
+    "linux": {
+      "target": ["AppImage", "deb"],
+      "maintainer": "Your Name <you@example.com>"
+    },
+    "win": {
+      "target": ["nsis", "portable"]
+    }
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.0",
+    "electron": "^28.0.0",
+    "electron-builder": "^24.0.0",
+    "vite": "^5.0.0"
+  },
+  "dependencies": {
+    "vue": "^3.4.0"
+  }
+}
